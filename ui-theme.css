@@ -1,0 +1,184 @@
+/* ============================================================
+   ui-theme.css — نظام تصميم مشترك (ثيم واحد) لأكتر من تطبيق
+   ملف مستقل: مفيش فيه أي حاجة خاصة بتطبيق معيّن.
+   كل الألوان والأحجام والمسافات متغيرات في :root — تتظبط من هنا بس.
+   الوضعين: touch (افتراضي) و computer — بيتبدلوا بـ data-ui-mode على <html>.
+   ============================================================ */
+
+:root{
+  /* ألوان */
+  --ui-bg:#f3f5f7;
+  --ui-surface:#ffffff;
+  --ui-ink:#0f172a;
+  --ui-muted:#64748b;
+  --ui-line:#e4e9ef;
+  --ui-brand:#0f766e;
+  --ui-brand-strong:#115e59;
+  --ui-brand-soft:#e6f4f2;
+  --ui-on-brand:#ffffff;
+  --ui-ok:#15803d;      --ui-ok-soft:#e8f5ec;
+  --ui-warn:#b45309;    --ui-warn-soft:#fdf3e3;
+  --ui-bad:#b91c1c;     --ui-bad-soft:#fdecec;
+  --ui-info:#1d4ed8;    --ui-info-soft:#eaefff;
+
+  /* شكل */
+  --ui-radius:16px;
+  --ui-radius-sm:12px;
+  --ui-radius-pill:999px;
+  --ui-shadow:0 1px 2px rgba(15,23,42,.05), 0 10px 24px rgba(15,23,42,.06);
+  --ui-shadow-flat:none;
+
+  /* قياسات */
+  --ui-font:16px;
+  --ui-font-sm:13px;
+  --ui-font-lg:20px;
+  --ui-font-num:26px;
+  --ui-line-h:1.6;
+  --ui-gap:12px;
+  --ui-pad:14px;
+  --ui-btn-h:56px;          /* أقل حاجة للزرار في وضع اللمس */
+  --ui-input-h:54px;
+  --ui-maxw:640px;
+  --ui-cols:1;              /* أعمدة المحتوى الأساسي */
+  --ui-stat-cols:2;
+
+  --ui-font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;
+}
+
+/* ---------- وضع اللمس: كبير ومريح ---------- */
+html[data-ui-mode="touch"]{
+  --ui-font:17px; --ui-font-sm:13.5px; --ui-font-lg:22px; --ui-font-num:30px;
+  --ui-gap:14px; --ui-pad:16px;
+  --ui-btn-h:58px; --ui-input-h:56px;
+  --ui-maxw:640px; --ui-cols:1; --ui-stat-cols:2;
+  --ui-radius:18px;
+}
+
+/* ---------- وضع الكمبيوتر: كثيف، أعمدة، أرقام أكتر ---------- */
+html[data-ui-mode="computer"]{
+  --ui-font:14px; --ui-font-sm:12px; --ui-font-lg:16px; --ui-font-num:22px;
+  --ui-gap:10px; --ui-pad:11px;
+  --ui-btn-h:38px; --ui-input-h:38px;
+  --ui-maxw:1440px; --ui-cols:3; --ui-stat-cols:6;
+  --ui-radius:10px; --ui-radius-sm:8px;
+  --ui-line-h:1.45;
+  --ui-shadow:0 1px 2px rgba(15,23,42,.05);
+}
+
+/* ---------- أساسيات ---------- */
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body.ui-app{
+  background:var(--ui-bg); color:var(--ui-ink);
+  font-family:var(--ui-font-family); font-size:var(--ui-font); line-height:var(--ui-line-h);
+}
+.ui-wrap{max-width:var(--ui-maxw);margin:0 auto;padding:0 var(--ui-pad)}
+.ui-section{margin:calc(var(--ui-gap) * 1.2) 0}
+.ui-row{display:flex;gap:var(--ui-gap);align-items:center}
+.ui-row--between{justify-content:space-between}
+.ui-stack{display:flex;flex-direction:column;gap:var(--ui-gap)}
+
+/* ---------- هيدر ---------- */
+.ui-header{
+  background:linear-gradient(180deg,var(--ui-brand),var(--ui-brand-strong));
+  color:var(--ui-on-brand);
+  padding:calc(var(--ui-pad) * 1.1) 0 calc(var(--ui-pad) * 1.2);
+  border-radius:0 0 calc(var(--ui-radius) * 1.5) calc(var(--ui-radius) * 1.5);
+  box-shadow:0 6px 18px rgba(15,118,110,.18);
+}
+.ui-header .ui-title{font-size:var(--ui-font-lg);font-weight:800;margin:0}
+.ui-header .ui-sub{font-size:var(--ui-font-sm);opacity:.85}
+html[data-ui-mode="computer"] .ui-header{border-radius:0;padding:calc(var(--ui-pad) * .8) 0}
+
+/* ---------- أزرار ---------- */
+.ui-btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  min-height:var(--ui-btn-h); padding:0 calc(var(--ui-pad) * 1.1);
+  border-radius:var(--ui-radius-sm); border:1.5px solid transparent;
+  background:var(--ui-brand-soft); color:var(--ui-brand-strong);
+  font:inherit; font-weight:800; cursor:pointer; white-space:nowrap;
+  transition:transform .06s ease, filter .15s ease;
+}
+.ui-btn:active{transform:scale(.985)}
+.ui-btn--primary{background:var(--ui-brand);color:var(--ui-on-brand)}
+.ui-btn--ghost{background:transparent;border-color:var(--ui-line);color:var(--ui-ink)}
+.ui-btn--ok{background:var(--ui-ok-soft);color:var(--ui-ok)}
+.ui-btn--warn{background:var(--ui-warn-soft);color:var(--ui-warn)}
+.ui-btn--danger{background:var(--ui-bad-soft);color:var(--ui-bad)}
+.ui-btn--wide{width:100%}
+.ui-btn--sm{min-height:calc(var(--ui-btn-h) * .72);padding:0 calc(var(--ui-pad) * .8);font-size:var(--ui-font-sm)}
+.ui-btn[disabled]{opacity:.55;cursor:not-allowed}
+
+/* ---------- كروت ---------- */
+.ui-card{
+  background:var(--ui-surface); border-radius:var(--ui-radius);
+  box-shadow:var(--ui-shadow); padding:var(--ui-pad);
+}
+.ui-card + .ui-card{margin-top:var(--ui-gap)}
+.ui-card__title{font-weight:800;font-size:var(--ui-font);margin:0 0 8px}
+
+/* ---------- أرقام وإحصائيات ---------- */
+.ui-stats{display:grid;grid-template-columns:repeat(var(--ui-stat-cols),1fr);gap:var(--ui-gap)}
+.ui-stat{background:var(--ui-surface);border-radius:var(--ui-radius);padding:var(--ui-pad);box-shadow:var(--ui-shadow);text-align:center}
+.ui-stat__num{font-size:var(--ui-font-num);font-weight:800;line-height:1.15}
+.ui-stat__label{font-size:var(--ui-font-sm);color:var(--ui-muted)}
+
+/* ---------- حقول ---------- */
+.ui-field{display:block;margin-bottom:var(--ui-gap)}
+.ui-field > label{display:block;font-size:var(--ui-font-sm);font-weight:700;color:var(--ui-muted);margin:0 2px 6px}
+.ui-input,.ui-field input,.ui-field select,.ui-field textarea{
+  width:100%;min-height:var(--ui-input-h);
+  background:var(--ui-surface);color:var(--ui-ink);
+  border:1.5px solid var(--ui-line);border-radius:var(--ui-radius-sm);
+  padding:0 calc(var(--ui-pad) * .9);font:inherit;outline:none;
+}
+.ui-field textarea{min-height:calc(var(--ui-input-h) * 1.6);padding:10px calc(var(--ui-pad) * .9)}
+.ui-input:focus,.ui-field input:focus,.ui-field select:focus,.ui-field textarea:focus{border-color:var(--ui-brand)}
+
+/* ---------- شيبس / تبويبات ---------- */
+.ui-chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px}
+.ui-chips::-webkit-scrollbar{display:none}
+.ui-chip{
+  white-space:nowrap;padding:calc(var(--ui-gap) * .55) calc(var(--ui-pad) * 1.05);
+  border-radius:var(--ui-radius-pill);border:1.5px solid var(--ui-line);
+  background:var(--ui-surface);color:var(--ui-ink);font-weight:700;font-size:var(--ui-font-sm);
+}
+.ui-chip.is-on{background:var(--ui-brand);border-color:var(--ui-brand);color:var(--ui-on-brand)}
+
+/* ---------- جدول كثيف (بيظهر كامل في وضع الكمبيوتر) ---------- */
+.ui-table{width:100%;border-collapse:collapse;font-size:var(--ui-font-sm)}
+.ui-table th,.ui-table td{padding:calc(var(--ui-gap) * .5) 8px;text-align:right;border-bottom:1px solid var(--ui-line)}
+.ui-table th{color:var(--ui-muted);font-weight:700}
+
+/* ---------- شارة ---------- */
+.ui-badge{display:inline-block;padding:3px 10px;border-radius:var(--ui-radius-pill);font-size:var(--ui-font-sm);font-weight:800}
+.ui-badge--ok{background:var(--ui-ok-soft);color:var(--ui-ok)}
+.ui-badge--warn{background:var(--ui-warn-soft);color:var(--ui-warn)}
+.ui-badge--bad{background:var(--ui-bad-soft);color:var(--ui-bad)}
+.ui-badge--info{background:var(--ui-info-soft);color:var(--ui-info)}
+
+/* ---------- شبكة المحتوى: عمود في اللمس، أعمدة في الكمبيوتر ---------- */
+.ui-grid{display:grid;gap:var(--ui-gap);grid-template-columns:1fr}
+html[data-ui-mode="computer"] .ui-grid{grid-template-columns:repeat(var(--ui-cols),minmax(0,1fr));align-items:start}
+
+/* ---------- رسم بياني بسيط بأعمدة ---------- */
+.ui-chart{display:flex;align-items:flex-end;gap:6px;height:120px;padding-top:6px}
+.ui-chart__bar{flex:1;background:var(--ui-brand-soft);border-radius:6px 6px 0 0;position:relative;min-height:4px}
+.ui-chart__bar > span{position:absolute;inset-inline:0;bottom:-18px;text-align:center;font-size:11px;color:var(--ui-muted)}
+.ui-chart__bar--strong{background:var(--ui-brand)}
+
+/* ---------- إظهار/إخفاء حسب الوضع ---------- */
+html[data-ui-mode="touch"] [data-ui-only="computer"]{display:none !important}
+html[data-ui-mode="computer"] [data-ui-only="touch"]{display:none !important}
+html[data-ui-mode="computer"] [data-ui-dense-hide]{display:none !important}
+
+/* ---------- زرار تبديل الوضع ---------- */
+.ui-mode-toggle{
+  display:inline-flex;align-items:center;gap:6px;
+  min-height:calc(var(--ui-btn-h) * .78);
+  padding:0 calc(var(--ui-pad) * .8);
+  border-radius:var(--ui-radius-pill);
+  border:1.5px solid currentColor;background:transparent;color:inherit;
+  font:inherit;font-weight:800;font-size:var(--ui-font-sm);cursor:pointer;opacity:.95;
+}
+.ui-mode-toggle:hover{opacity:1}
