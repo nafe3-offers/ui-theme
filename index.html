@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f766e">
+<title>الثيم المشترك — معاينة</title>
+<link rel="stylesheet" href="ui-theme.css">
+</head>
+<body class="ui-app">
+<header class="ui-header">
+  <div class="ui-wrap">
+    <div class="ui-row ui-row--between">
+      <div>
+        <h1 class="ui-title">الثيم المشترك</h1>
+        <div class="ui-sub">ملف واحد لكل التطبيقات — وضع لمس ووضع كمبيوتر</div>
+      </div>
+      <div class="ui-row" data-ui-toggle></div>
+    </div>
+  </div>
+</header>
+
+<main class="ui-wrap">
+  <div class="ui-section ui-stats">
+    <div class="ui-stat"><div class="ui-stat__num">128</div><div class="ui-stat__label">حجوزات</div></div>
+    <div class="ui-stat"><div class="ui-stat__num">96</div><div class="ui-stat__label">تم</div></div>
+    <div class="ui-stat"><div class="ui-stat__num">12</div><div class="ui-stat__label">بانتظار</div></div>
+    <div class="ui-stat"><div class="ui-stat__num">3,450</div><div class="ui-stat__label">دخل اليوم</div></div>
+  </div>
+
+  <div class="ui-grid ui-section">
+    <div class="ui-card">
+      <div class="ui-card__title">أزرار</div>
+      <div class="ui-stack">
+        <button class="ui-btn ui-btn--primary ui-btn--wide">زرار أساسي</button>
+        <button class="ui-btn ui-btn--wide">زرار عادي</button>
+        <button class="ui-btn ui-btn--ghost ui-btn--wide">زرار ثانوي</button>
+        <div class="ui-row">
+          <button class="ui-btn ui-btn--ok">تم</button>
+          <button class="ui-btn ui-btn--warn">تنبيه</button>
+          <button class="ui-btn ui-btn--danger">حذف</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="ui-card">
+      <div class="ui-card__title">حقول</div>
+      <label class="ui-field"><label>الاسم</label><input class="ui-input" placeholder="اكتب الاسم"></label>
+      <label class="ui-field"><label>النوع</label><select class="ui-input"><option>كشف</option><option>إعادة</option></select></label>
+      <button class="ui-btn ui-btn--primary ui-btn--wide">حفظ</button>
+    </div>
+
+    <div class="ui-card">
+      <div class="ui-card__title">أرقام وشارات</div>
+      <div class="ui-row" style="flex-wrap:wrap;gap:8px">
+        <span class="ui-badge ui-badge--ok">مكتمل</span>
+        <span class="ui-badge ui-badge--warn">بانتظار</span>
+        <span class="ui-badge ui-badge--bad">ملغي</span>
+        <span class="ui-badge ui-badge--info">جديد</span>
+      </div>
+      <table class="ui-table" style="margin-top:12px">
+        <thead><tr><th>الاسم</th><th>الدور</th><th>الحالة</th></tr></thead>
+        <tbody>
+          <tr><td>أحمد سيد</td><td>1</td><td>تم</td></tr>
+          <tr><td>سيمو هيكل</td><td>2</td><td>وصل</td></tr>
+          <tr><td>منى فتحي</td><td>3</td><td>محجوز</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="ui-card">
+      <div class="ui-card__title">رسم بياني</div>
+      <div class="ui-chart">
+        <div class="ui-chart__bar ui-chart__bar--strong" style="height:80%"><span>السبت</span></div>
+        <div class="ui-chart__bar ui-chart__bar--strong" style="height:55%"><span>الأحد</span></div>
+        <div class="ui-chart__bar ui-chart__bar--strong" style="height:95%"><span>الاثنين</span></div>
+        <div class="ui-chart__bar ui-chart__bar--strong" style="height:40%"><span>الثلاثاء</span></div>
+        <div class="ui-chart__bar ui-chart__bar--strong" style="height:70%"><span>الأربعاء</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ui-card ui-section" data-ui-only="computer">
+    <div class="ui-card__title">ده بيظهر في وضع الكمبيوتر بس</div>
+    <div class="ui-sub">أرقام وتفاصيل زيادة للمستخدم اللي على شاشة كبيرة.</div>
+  </div>
+</main>
+<script src="ui-theme.js" defer></script>
+</body>
+</html>
