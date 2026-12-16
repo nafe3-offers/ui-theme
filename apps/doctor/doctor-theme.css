@@ -1,0 +1,60 @@
+/* ============================================================
+   doctor-theme.css — ربط تطبيق الدكتور بالثيم المشترك
+   (ده الملف الوحيد الخاص بالتطبيق: بيحوّل متغيرات التطبيق لمتغيرات الثيم
+    وبيظبط الكثافة في الوضعين. الثيم نفسه في ui-theme.css)
+   ============================================================ */
+
+:root{
+  --bg:var(--ui-bg); --card:var(--ui-surface); --ink:var(--ui-ink); --muted:var(--ui-muted);
+  --line:var(--ui-line); --brand:var(--ui-brand); --brand-d:var(--ui-brand-strong); --brand-l:var(--ui-brand-soft);
+  --ok:var(--ui-ok); --ok-l:var(--ui-ok-soft); --warn:var(--ui-warn); --warn-l:var(--ui-warn-soft);
+  --bad:var(--ui-bad); --bad-l:var(--ui-bad-soft); --info:var(--ui-info); --info-l:var(--ui-info-soft);
+  --r:var(--ui-radius); --shadow:var(--ui-shadow);
+}
+
+body{font-size:var(--ui-font);line-height:var(--ui-line-h)}
+.wrap{max-width:var(--ui-maxw)}
+h1{font-size:var(--ui-font-lg)}
+h2{font-size:calc(var(--ui-font-lg) * .92)}
+
+/* أزرار كبيرة في اللمس، كثيفة في الكمبيوتر */
+.btn{min-height:var(--ui-btn-h);border-radius:var(--ui-radius-sm);font-size:var(--ui-font);padding:0 calc(var(--ui-pad) * 1.05)}
+.btn.wide{width:100%}
+.card{border-radius:var(--ui-radius);padding:var(--ui-pad);box-shadow:var(--ui-shadow)}
+.card + .card{margin-top:var(--ui-gap)}
+.field{margin-bottom:var(--ui-gap)}
+label{font-size:var(--ui-font-sm)}
+input,select,textarea{min-height:var(--ui-input-h);font-size:var(--ui-font);border-radius:var(--ui-radius-sm)}
+.stats{grid-template-columns:repeat(var(--ui-stat-cols),1fr);gap:var(--ui-gap)}
+.stat{border-radius:var(--ui-radius-sm)}
+.chip{padding:calc(var(--ui-gap) * .5) calc(var(--ui-pad) * .9);font-size:var(--ui-font-sm)}
+header{padding:calc(var(--ui-pad) * .9) 0 calc(var(--ui-pad) * 1.05)}
+header h1{font-size:var(--ui-font-lg)}
+.hbtn{min-height:calc(var(--ui-btn-h) * .8);border-radius:var(--ui-radius-sm);font-size:var(--ui-font-sm)}
+nav{gap:var(--ui-gap)}
+nav button{font-size:var(--ui-font-sm)}
+
+/* وضع اللمس: مسافات مريحة */
+html[data-ui-mode="touch"] .item{padding:calc(var(--ui-gap) * .9) 0}
+
+/* وضع الكمبيوتر: شاشة عريضة كثيفة بأعمدة */
+html[data-ui-mode="computer"] .wrap{max-width:var(--ui-maxw);padding:0 calc(var(--ui-pad) * 1.2)}
+html[data-ui-mode="computer"] #app .wrap{max-width:var(--ui-maxw)}
+html[data-ui-mode="computer"] header{border-radius:0;box-shadow:none}
+/* أعمدة: كروت اليوم جانب بعض في الشاشة العريضة */
+html[data-ui-mode="computer"] #app .section{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--ui-gap);align-items:start}
+html[data-ui-mode="computer"] #app .section > h2{grid-column:1/-1;margin-bottom:0}
+html[data-ui-mode="computer"] #app .section > .card + .card{margin-top:0}
+html[data-ui-mode="computer"] .card{border:1px solid var(--ui-line)}
+html[data-ui-mode="computer"] nav{max-width:var(--ui-maxw);margin:0 auto;border-radius:var(--ui-radius) var(--ui-radius) 0 0}
+html[data-ui-mode="computer"] nav button{min-height:calc(var(--ui-btn-h) * .9)}
+html[data-ui-mode="computer"] .stats{grid-template-columns:repeat(var(--ui-stat-cols),1fr)}
+html[data-ui-mode="computer"] .stat{padding:calc(var(--ui-pad) * .7)}
+
+/* لوحة وضع الكمبيوتر */
+#uiDash{display:none}
+html[data-ui-mode="computer"] #uiDash{margin-bottom:calc(var(--ui-gap) * 1.4)}
+html[data-ui-mode="computer"] #uiDash + .stats{margin-top:0}
+html[data-ui-mode="computer"] #uiDash{display:block;margin-top:calc(var(--ui-gap) * 1.2)}
+#uiDash .dash-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--ui-gap)}
+#uiDash .ui-chart{height:110px}
