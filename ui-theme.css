@@ -37,6 +37,7 @@
   --ui-gap:12px;
   --ui-pad:14px;
   --ui-btn-h:56px;          /* أقل حاجة للزرار في وضع اللمس */
+  --ui-chip-h:34px;         /* ارتفاع الشريحة/التبويب */
   --ui-input-h:54px;
   --ui-maxw:640px;
   --ui-cols:1;              /* أعمدة المحتوى الأساسي */
@@ -49,7 +50,7 @@
 html[data-ui-mode="touch"]{
   --ui-font:17px; --ui-font-sm:13.5px; --ui-font-lg:22px; --ui-font-num:30px;
   --ui-gap:14px; --ui-pad:16px;
-  --ui-btn-h:58px; --ui-input-h:56px;
+  --ui-btn-h:58px; --ui-input-h:56px; --ui-chip-h:34px;
   --ui-maxw:640px; --ui-cols:1; --ui-stat-cols:2;
   --ui-radius:18px;
 }
@@ -58,7 +59,7 @@ html[data-ui-mode="touch"]{
 html[data-ui-mode="computer"]{
   --ui-font:14px; --ui-font-sm:12px; --ui-font-lg:16px; --ui-font-num:22px;
   --ui-gap:10px; --ui-pad:11px;
-  --ui-btn-h:38px; --ui-input-h:38px;
+  --ui-btn-h:38px; --ui-input-h:38px; --ui-chip-h:28px;
   --ui-maxw:1440px; --ui-cols:3; --ui-stat-cols:6;
   --ui-radius:10px; --ui-radius-sm:8px;
   --ui-line-h:1.45;
@@ -139,7 +140,7 @@ html[data-ui-mode="computer"] .ui-header{border-radius:0;padding:calc(var(--ui-p
 .ui-chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px}
 .ui-chips::-webkit-scrollbar{display:none}
 .ui-chip{
-  white-space:nowrap;padding:calc(var(--ui-gap) * .55) calc(var(--ui-pad) * 1.05);
+  white-space:nowrap;display:inline-flex;align-items:center;min-height:var(--ui-chip-h);padding:0 calc(var(--ui-pad) * .9);
   border-radius:var(--ui-radius-pill);border:1.5px solid var(--ui-line);
   background:var(--ui-surface);color:var(--ui-ink);font-weight:700;font-size:var(--ui-font-sm);
 }
